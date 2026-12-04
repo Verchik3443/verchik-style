@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verchik Style — сучасний одяг та аксесуари для твого стилю.">
+  <title>Verchik Style — одяг та аксесуари</title>
+  <style>
+    :root{--ink:#171717;--muted:#777;--cream:#f6f3ee;--line:#e8e4dd;--accent:#b5d334;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .topline{background:var(--ink);color:#fff;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+    .logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.logo span{color:#8da91b}
+    nav{display:flex;gap:30px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+    nav a:hover,.text-link:hover{color:#829b16}
+    .header-actions{display:flex;gap:18px;align-items:center;font-size:13px}
+    .cart-button{border:1px solid var(--ink);padding:10px 15px;background:#fff;border-radius:30px}
+    .cart-button:hover{background:var(--ink);color:#fff}
+    .hero{margin:22px auto 0;width:94%;min-height:490px;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.04)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center 42%/cover;display:flex;align-items:center;color:#fff}
+    .hero-content{padding:7%;max-width:620px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+    h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:0 0 22px;font-weight:900}
+    .hero p{font-size:16px;line-height:1.7;max-width:430px;color:#eee;margin-bottom:30px}
+    .btn{display:inline-block;padding:15px 25px;background:var(--accent);color:#171717;border:0;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .btn:hover{background:#c8e84b}.section{padding:78px 6%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}
+    .section-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.8px;margin:0}.text-link{font-size:13px;border-bottom:1px solid;padding-bottom:5px}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .category{height:290px;position:relative;overflow:hidden;background:#ddd}
+    .category img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.category:hover img{transform:scale(1.05)}
+    .category:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+    .category span{position:absolute;z-index:1;bottom:22px;left:24px;color:#fff;font-size:23px;font-weight:800}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product-image{height:320px;background:var(--cream);position:relative;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.product:hover img{transform:scale(1.04)}
+    .tag{position:absolute;top:13px;left:13px;background:#fff;padding:7px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+    .product-info{padding:15px 2px}.product-info h3{font-size:14px;margin:0 0 8px;font-weight:600}.product-meta{display:flex;justify-content:space-between;font-size:13px}.price{font-weight:800}
+    .add{margin-top:13px;width:100%;padding:11px;border:1px solid var(--ink);background:#fff;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+    .add:hover{background:var(--ink);color:#fff}
+    .promo{margin:0 6%;padding:58px 7%;background:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .promo h2{max-width:520px}.promo p{color:var(--muted);line-height:1.7;max-width:470px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}.about img{width:100%;height:410px;object-fit:cover}.about p{color:var(--muted);line-height:1.8;font-size:15px}
+    .contact{background:var(--ink);color:#fff;padding:65px 6%;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}.contact p{color:#bbb;line-height:1.7}.contact a{color:var(--accent)}
+    footer{padding:22px 6%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#777;border-top:1px solid #333;background:var(--ink)}
+    .notice{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:15px 20px;z-index:30;display:none;box-shadow:0 8px 30px #0003}
+    @media(max-width:850px){nav{gap:13px;font-size:11px}.products{grid-template-columns:repeat(2,1fr)}.product-image{height:280px}.hero{min-height:430px}.about{grid-template-columns:1fr}.about img{height:320px}}
+    @media(max-width:600px){header{height:auto;min-height:70px;padding:14px 5%;flex-wrap:wrap;gap:12px}.logo{font-size:22px}nav{order:3;width:100%;justify-content:space-between;gap:7px;font-size:10px}.header-actions{margin-left:auto}.hero{width:100%;margin:0;min-height:440px}.hero-content{padding:8%}.section{padding:55px 5%}.categories{grid-template-columns:1fr}.category{height:240px}.products{gap:12px}.product-image{height:220px}.product-info h3{font-size:12px}.promo{margin:0 5%;padding:35px 7%;display:block}.promo .btn{margin-top:10px}.contact{grid-template-columns:1fr;padding:50px 5%}footer{padding:20px 5%;display:block;line-height:1.8}}
+  </style>
+</head>
+<body>
+  <div class="topline">Новий сезон — новий стиль · Доставка по Україні</div>
+  <header>
+    <a class="logo" href="#home">VERCHIK <span>STYLE.</span></a>
+    <nav aria-label="Головна навігація">
+      <a href="#home">Головна</a><a href="#catalog">Каталог</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a>
+    </nav>
+    <div class="header-actions"><button class="cart-button" onclick="showCart()">Кошик (<span id="cartCount">0</span>)</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Колекція 2026 · Verchik Style</div>
+        <h1>Твій стиль.<br>Твої правила.</h1>
+        <p>Одяг та аксесуари, які допомагають виразити себе. Обирай комфорт, поєднуй сміливі образи та залишайся собою.</p>
+        <a class="btn" href="#catalog">Переглянути каталог</a>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-head"><div><div class="section-kicker">Знайди свій образ</div><h2>Категорії</h2></div></div>
+      <div class="categories">
+        <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Футболки"><span>Футболки</span></a>
+        <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80" alt="Верхній одяг"><span>Верхній одяг</span></a>
+        <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Аксесуари"><span>Аксесуари</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="catalog" style="background:#faf9f6">
+      <div class="section-head"><div><div class="section-kicker">Добірка для тебе</div><h2>Популярні товари</h2></div><a class="text-link" href="#contacts">Усі товари · Написати нам</a></div>
+      <div class="products">
+        <article class="product"><div class="product-image"><span class="tag">Хіт</span><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Базова футболка"></div><div class="product-info"><h3>Базова футболка Essential</h3><div class="product-meta"><span>Білий · S–XL</span><span class="price">590 грн</span></div><button class="add" onclick="addToCart('Базова футболка Essential',590)">Додати в кошик</button></div></article>
+        <article class="product"><div class="product-image"><span class="tag">New</span><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" alt="Худі"></div><div class="product-info"><h3>Худі Oversize</h3><div class="product-meta"><span>Сірий · S–XL</span><span class="price">1 490 грн</span></div><button class="add" onclick="addToCart('Худі Oversize',1490)">Додати в кошик</button></div></article>
+        <article class="product"><div class="product-image"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" alt="Джинси"></div><div class="product-info"><h3>Джинси Daily Fit</h3><div class="product-meta"><span>Синій · 28–34</span><span class="price">1 790 грн</span></div><button class="add" onclick="addToCart('Джинси Daily Fit',1790)">Додати в кошик</button></div></article>
+        <article class="product"><div class="product-image"><span class="tag">Аксесуар</span><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80" alt="Сумка"></div><div class="product-info"><h3>Міська сумка Daily</h3><div class="product-meta"><span>Чорний · One size</span><span class="price">890 грн</span></div><button class="add" onclick="addToCart('Міська сумка Daily',890)">Додати в кошик</button></div></article>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div><div class="section-kicker">Verchik Style</div><h2>Стиль починається з деталей.</h2><p>Підбирай речі, які легко поєднувати між собою. Створюй власні комбінації та носи те, що подобається саме тобі.</p></div>
+      <a class="btn" href="#catalog">Обрати образ</a>
+    </section>
+
+    <section class="section about" id="about">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="Мода та стиль">
+      <div><div class="section-kicker">Наша ідея</div><h2>Одяг для твого ритму життя</h2><p>Verchik Style — концепція онлайн-магазину сучасного одягу та аксесуарів. Ми зібрали добірку базових речей і стильних акцентів, які допомагають створювати образи на кожен день.</p><p>Наша мета — зробити вибір одягу простим, зручним і приємним. Обирай свій стиль та надихайся новими поєднаннями.</p><a class="text-link" href="#contacts">Зв'язатися з нами</a></div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div><div class="section-kicker" style="color:#b5d334">Ми на зв'язку</div><h2>Є запитання?<br>Напиши нам.</h2><p>Допоможемо з вибором товару та відповімо на запитання щодо замовлення.</p></div>
+      <div><h3>Контактна інформація</h3><p>Електронна пошта:<br><a href="mailto:nazar.roginya595@gmail.com">nazar.roginya595@gmail.com</a></p><p>Інтернет-магазин Verchik Style<br>Україна · Онлайн-магазин</p><a class="btn" href="mailto:nazar.roginya595@gmail.com">Написати листа</a></div>
+    </section>
+  </main>
+  <footer>
+    <span>© Рогиня Назар Олександрович, 2026</span>
+    <span><a href="mailto:nazar.roginya595@gmail.com">nazar.roginya595@gmail.com</a></span>
+    <span>VERCHIK STYLE.</span>
+  </footer>
+  <div class="notice" id="notice" role="status"></div>
+  <script>
+    let cart=[];
+    function addToCart(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;const n=document.getElementById('notice');n.textContent='Додано до кошика: '+name;n.style.display='block';setTimeout(()=>n.style.display='none',2400)}
+    function showCart(){if(!cart.length){alert('Ваш кошик поки порожній. Оберіть товари з каталогу.');return}const total=cart.reduce((s,x)=>s+x.price,0);const lines=cart.map(x=>x.name+' — '+x.price+' грн').join('\\n');alert('Ваш кошик:\\n\\n'+lines+'\\n\\nРазом: '+total+' грн\\n\\nДля оформлення замовлення напишіть на nazar.roginya595@gmail.com');}
+  </script>
+</body>
+</html>
